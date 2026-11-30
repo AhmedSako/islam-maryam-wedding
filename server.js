@@ -9,6 +9,7 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '30kb' }));
 app.use(express.static(__dirname));
+app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 app.use('/api/', rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: true, legacyHeaders: false }));
 
 const upload = multer({
