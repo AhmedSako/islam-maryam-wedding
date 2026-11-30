@@ -1,129 +1,24 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>لوحة تحكم دعوة إسلام ومريم</title>
 <style>
-:root{--ink:#46332f;--muted:#88766c;--gold:#b58a50;--paper:#fffaf4;--line:#eadfce;--wine:#71434a}
-*{box-sizing:border-box}body{margin:0;background:#f7f1e9;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-button,input{font:inherit}.wrap{max-width:1100px;margin:35px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 40px #4a2b1710}
-.login{max-width:430px;margin:10vh auto}.brand{font-family:Georgia,serif;color:var(--wine);font-size:28px;text-align:center;margin:4px 0 8px}
-.muted{color:var(--muted);font-size:13px;line-height:1.8}.field{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0 14px}
-button{border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--gold);color:white;font-weight:bold}
-button.secondary{background:#eee6dc;color:var(--ink)}button.danger{background:#9a5555}button:disabled{opacity:.5;cursor:wait}
-.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--paper);padding:16px;border-radius:12px;text-align:center}
-.stat strong{display:block;font-size:27px;color:var(--wine)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tabs button{background:#eee6dc;color:var(--ink)}.tabs button.active{background:var(--wine);color:white}
-.item{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:14px}
-.item p{white-space:pre-wrap;line-height:1.8;margin:8px 0;overflow-wrap:anywhere}.item img{max-width:min(100%,360px);max-height:300px;object-fit:contain;border-radius:10px;background:#f5f0e9}
-.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:start}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#f1e7d9;color:#765b3b;font-size:12px}
-.tag.approved{background:#e4f2e7;color:#28633a}.tag.rejected{background:#f6e4e4;color:#8b3434}.empty{text-align:center;padding:35px;color:var(--muted)}
-@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.item{grid-template-columns:1fr}.actions button{flex:1}}
-</style>
-</head>
+:root{--ink:#46332f;--muted:#88766c;--gold:#b58a50;--paper:#fffaf4;--line:#eadfce;--wine:#71434a}*{box-sizing:border-box}body{margin:0;background:#f7f1e9;color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input{font:inherit}.wrap{max-width:1100px;margin:35px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 40px #4a2b1710}.login{max-width:430px;margin:10vh auto}.brand{font-family:Georgia,serif;color:var(--wine);font-size:28px;text-align:center;margin:4px 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.8}.field{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0 14px}button{border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--gold);color:white;font-weight:bold}button.secondary{background:#eee6dc;color:var(--ink)}button.danger{background:#9a5555}button:disabled{opacity:.5;cursor:wait}.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:var(--paper);padding:16px;border-radius:12px;text-align:center}.stat strong{display:block;font-size:27px;color:var(--wine)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#eee6dc;color:var(--ink)}.tabs button.active{background:var(--wine);color:white}.item{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:14px}.item p{white-space:pre-wrap;line-height:1.8;margin:8px 0}.item img{max-width:min(100%,360px);max-height:300px;object-fit:contain;border-radius:10px;background:#f5f0e9}.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:start}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#f1e7d9;color:#765b3b;font-size:12px}.empty{text-align:center;padding:35px;color:var(--muted)}@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.item{grid-template-columns:1fr}.actions button{flex:1}}
+</style></head>
 <body>
-<div id="loginView" class="wrap login panel">
-  <div class="brand">إسلام & مريم</div><h2 style="text-align:center;font-size:19px">لوحة تحكم الدعوة</h2>
-  <p class="muted" style="text-align:center">الدخول لصاحب الدعوة فقط</p>
-  <form id="loginForm"><label for="password">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password" required><button style="width:100%">دخول</button></form>
-  <p id="loginError" class="muted" role="status"></p>
-</div>
-<div id="appView" class="wrap hidden">
- <div class="panel">
-  <div class="top"><div><div class="brand" style="text-align:right">إسلام & مريم</div><div class="muted">إدارة تهاني وصور وتأكيدات حضور الضيوف</div></div>
-   <div class="actions"><button class="secondary" id="refreshBtn">تحديث</button><button class="danger" id="logoutBtn">خروج</button></div>
-  </div>
-  <div class="stats">
-   <div class="stat"><strong id="pendingCount">0</strong><span class="muted">بانتظار المراجعة</span></div>
-   <div class="stat"><strong id="approvedCount">0</strong><span class="muted">تمت الموافقة</span></div>
-   <div class="stat"><strong id="rsvpCount">0</strong><span class="muted">ردود الحضور</span></div>
-  </div>
-  <div class="tabs"><button class="active" data-tab="wishes">التهاني</button><button data-tab="photos">الصور</button><button data-tab="rsvps">تأكيد الحضور</button></div>
-  <div id="content"><div class="empty">جاري تحميل البيانات…</div></div><p id="globalStatus" class="muted" role="status"></p>
- </div>
-</div>
+<div id="loginView" class="wrap login panel"><div class="brand">إسلام & مريم</div><h2 style="text-align:center;font-size:19px">لوحة تحكم الدعوة</h2><p class="muted" style="text-align:center">الدخول لصاحب الدعوة فقط</p><form id="loginForm"><label for="password">كلمة المرور</label><input class="field" id="password" type="password" autocomplete="current-password" required><button style="width:100%">دخول</button></form><p id="loginError" class="muted" role="status"></p></div>
+<div id="appView" class="wrap hidden"><div class="panel"><div class="top"><div><div class="brand" style="text-align:right">إسلام & مريم</div><div class="muted">إدارة تهاني وصور وتأكيدات حضور الضيوف</div></div><div class="actions"><button class="secondary" id="refreshBtn">تحديث</button><button class="danger" id="logoutBtn">خروج</button></div></div><div class="stats"><div class="stat"><strong id="pendingCount">0</strong><span class="muted">بانتظار المراجعة</span></div><div class="stat"><strong id="approvedCount">0</strong><span class="muted">تمت الموافقة</span></div><div class="stat"><strong id="rsvpCount">0</strong><span class="muted">ردود الحضور</span></div></div><div class="tabs"><button class="active" data-tab="wishes">التهاني</button><button data-tab="photos">الصور</button><button data-tab="rsvps">تأكيد الحضور</button></div><div id="content"><div class="empty">جاري تحميل البيانات…</div></div><p id="globalStatus" class="muted" role="status"></p></div></div>
 <script>
-const $=id=>document.getElementById(id);
-let data={wishes:[],photos:[],rsvps:[]},tab='wishes';
-
-async function api(url,options={}){
- const r=await fetch(url,{credentials:'same-origin',...options,headers:{...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(options.headers||{})}});
- let j={};try{j=await r.json()}catch{}
- if(!r.ok)throw new Error(j.error||'حدث خطأ في الاتصال');
- return j;
-}
+const $=id=>document.getElementById(id);let data={wishes:[],photos:[],rsvps:[]},tab='wishes';
+async function api(url,options={}){const r=await fetch(url,{credentials:'same-origin',...options,headers:{...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(options.headers||{})}});let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||'حدث خطأ في الاتصال');return j}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function date(s){try{return s?new Date(s).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):''}catch{return ''}}
-function getStatus(x){
- if(['pending','approved','rejected'].includes(x.status))return x.status;
- return x.approved===true?'approved':'pending';
-}
-function statusLabel(s){return ({pending:'بانتظار المراجعة',approved:'تمت الموافقة',rejected:'مرفوض'})[s]||'بانتظار المراجعة'}
-async function check(){
- try{await api('/api/admin/me');$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');await load()}
- catch{$('loginView').classList.remove('hidden');$('appView').classList.add('hidden')}
-}
-async function load(){
- $('content').innerHTML='<div class="empty">جاري تحميل البيانات…</div>';
- try{
-  const result=await api('/api/admin/summary');
-  data={wishes:result.wishes||[],photos:result.photos||[],rsvps:result.rsvps||[]};
-  const all=[...data.wishes,...data.photos];
-  $('pendingCount').textContent=all.filter(x=>getStatus(x)==='pending').length;
-  $('approvedCount').textContent=all.filter(x=>getStatus(x)==='approved').length;
-  $('rsvpCount').textContent=data.rsvps.length;
-  render();
- }catch(e){$('content').innerHTML=`<div class="empty">${esc(e.message)}</div>`}
-}
-function render(){
- document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
- const rows=data[tab]||[];
- if(!rows.length){$('content').innerHTML='<div class="empty">لا توجد مشاركات حتى الآن</div>';return}
- $('content').innerHTML=rows.map(x=>{
-  const name=x.guest_name||x.name||'ضيف';
-  let body='',actions='';
-  if(tab==='wishes'){
-   const s=getStatus(x);
-   body=`<p>${esc(x.message||'')}</p>`;
-   actions=`<div class="actions">${s!=='approved'?`<button data-action="approved" data-id="${esc(x.id)}">موافقة</button>`:''}${s!=='rejected'?`<button class="secondary" data-action="rejected" data-id="${esc(x.id)}">رفض</button>`:''}<button class="danger" data-action="delete" data-id="${esc(x.id)}">حذف</button></div>`;
-   return `<article class="item"><div><b>${esc(name)}</b> <span class="tag ${s}">${statusLabel(s)}</span><div class="muted">${date(x.created_at)}</div>${body}</div>${actions}</article>`;
-  }
-  if(tab==='photos'){
-   const s=getStatus(x),src=x.private_preview_url||'';
-   body=src?`<img src="${esc(src)}" alt="صورة خاصة أرسلها أحد الضيوف">`:'<p class="muted">تعذر إنشاء معاينة للصورة. حدّث الصفحة وحاول مرة أخرى.</p>';
-   actions=`<div class="actions">${s!=='approved'?`<button data-action="approved" data-id="${esc(x.id)}">موافقة</button>`:''}${s!=='rejected'?`<button class="secondary" data-action="rejected" data-id="${esc(x.id)}">رفض</button>`:''}<button class="danger" data-action="delete" data-id="${esc(x.id)}">حذف</button></div>`;
-   return `<article class="item"><div><b>${esc(name)}</b> <span class="tag ${s}">${statusLabel(s)}</span><div class="muted">${date(x.created_at)}</div>${body}</div>${actions}</article>`;
-  }
-  const attendance=x.attendance||x.status||'غير محدد';
-  return `<article class="item"><div><b>${esc(name)}</b><span class="tag">${esc(attendance)}</span><div class="muted">${date(x.created_at)}</div></div></article>`;
- }).join('');
-}
+function date(s){try{return new Date(s).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}catch{return ''}}
+async function check(){try{await api('/api/admin/me');$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');await load()}catch{$('loginView').classList.remove('hidden');$('appView').classList.add('hidden')}}
+async function load(){ $('content').innerHTML='<div class="empty">جاري تحميل البيانات…</div>';try{data=await api('/api/admin/summary');const all=[...data.wishes,...data.photos];$('pendingCount').textContent=all.filter(x=>x.status==='pending').length;$('approvedCount').textContent=all.filter(x=>x.status==='approved').length;$('rsvpCount').textContent=data.rsvps.length;render()}catch(e){$('content').innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
+function render(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const rows=data[tab]||[];if(!rows.length){$('content').innerHTML='<div class="empty">لا توجد مشاركات حتى الآن</div>';return}$('content').innerHTML=rows.map(x=>{const status=x.status?({pending:'بانتظار المراجعة',approved:'مقبول',rejected:'مرفوض'}[x.status]):'';let body=tab==='wishes'?`<p>${esc(x.message)}</p>`:tab==='photos'?`<img src="${esc(x.image_url)}" alt="صورة أرسلها أحد الضيوف">`: `<p>الحالة: <b>${esc(x.status)}</b></p>`;let actions=tab==='rsvps'?'':`<div class="actions">${x.status!=='approved'?`<button data-action="approved" data-id="${x.id}">موافقة ونشر</button>`:''}${x.status!=='rejected'?`<button class="secondary" data-action="rejected" data-id="${x.id}">رفض</button>`:''}<button class="danger" data-action="delete" data-id="${x.id}">حذف</button></div>`;return `<article class="item"><div><b>${esc(x.name||'ضيف')}</b> ${status?`<span class="tag">${status}</span>`:''}<div class="muted">${date(x.created_at)}</div>${body}</div>${actions}</article>`}).join('')}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
-$('content').addEventListener('click',async e=>{
- const b=e.target.closest('button[data-action]');if(!b)return;
- const action=b.dataset.action,id=b.dataset.id;
- const table=tab==='wishes'?'wedding_wishes':'wedding_photos';
- if(action==='delete'&&!confirm('متأكد إنك عايز تحذف المشاركة نهائيًا؟'))return;
- b.disabled=true;
- try{
-  if(action==='delete')await api(`/api/admin/${table}/${encodeURIComponent(id)}`,{method:'DELETE'});
-  else await api(`/api/admin/${table}/${encodeURIComponent(id)}`,{method:'PATCH',body:JSON.stringify({status:action})});
-  $('globalStatus').textContent='تم تحديث المشاركة.';
-  await load();
- }catch(err){$('globalStatus').textContent=err.message;b.disabled=false}
-});
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();const b=e.currentTarget.querySelector('button');b.disabled=true;$('loginError').textContent='';
- try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';await check()}
- catch(err){$('loginError').textContent=err.message}
- finally{b.disabled=false}
-});
-$('logoutBtn').onclick=async()=>{try{await api('/api/admin/logout',{method:'POST'})}finally{check()}};
-$('refreshBtn').onclick=load;
-check();
-</script>
-</body>
-</html>
+$('content').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const action=b.dataset.action,id=b.dataset.id,table=tab==='wishes'?'wedding_wishes':'wedding_photos';if(action==='delete'&&!confirm('متأكد إنك عايز تحذف المشاركة نهائيًا؟'))return;b.disabled=true;try{if(action==='delete')await api(`/api/admin/${table}/${id}`,{method:'DELETE'});else await api(`/api/admin/${table}/${id}`,{method:'PATCH',body:JSON.stringify({status:action})});$('globalStatus').textContent='تم تحديث المشاركة.';await load()}catch(err){$('globalStatus').textContent=err.message;b.disabled=false}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button');b.disabled=true;$('loginError').textContent='';try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';await check()}catch(err){$('loginError').textContent=err.message}finally{b.disabled=false}});
+$('logoutBtn').onclick=async()=>{try{await api('/api/admin/logout',{method:'POST'})}finally{check()}};$('refreshBtn').onclick=load;check();
+</script></body></html>
