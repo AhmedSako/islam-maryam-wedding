@@ -255,8 +255,12 @@ body{font-size:16px}
   .detail h3,.form-card label,.hint,.story-card p,.step span,.upload-drop span,.upload-status{font-size:14px}
   .detail p{font-size:25px}
 }
+
+/* RSVP is hidden on the invitation only; backend and saved responses remain untouched. */
+.rsvp-section{display:none!important}
 </style></head>
 <body class="locked">
+<audio id="weddingMusic" src="assets/music.mp3" preload="auto" loop></audio>
 <div class="envelope-screen" id="envelopeScreen" aria-label="افتح دعوة الزفاف">
   <div class="envelope-wrap">
     <div class="envelope-kicker">لديك دعوة خاصة من إسلام ومريم</div>
@@ -331,7 +335,7 @@ setInterval(makeFloatingHeart,1150);
 const envelopeScreen=document.getElementById('envelopeScreen');
 const envelope=document.getElementById('envelope');
 let invitationOpened=false;
-function openInvitation(){if(invitationOpened)return;invitationOpened=true;envelopeScreen.classList.add('opening');setTimeout(()=>{envelopeScreen.classList.add('dismiss');document.body.classList.remove('locked');window.scrollTo({top:0,behavior:'smooth'});},1250);}
+function openInvitation(){if(invitationOpened)return;invitationOpened=true;const music=document.getElementById('weddingMusic');if(music){music.volume=0.35;music.play().catch(error=>console.warn('Background music could not start:',error));}envelopeScreen.classList.add('opening');setTimeout(()=>{envelopeScreen.classList.add('dismiss');document.body.classList.remove('locked');window.scrollTo({top:0,behavior:'smooth'});},1250);}
 envelope.addEventListener('click',openInvitation);
 envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvitation();}});
 
