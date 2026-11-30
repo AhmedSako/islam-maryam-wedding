@@ -233,6 +233,15 @@ button,input,textarea{max-width:100%;}
 @media(max-width:650px){.photo-lightbox{padding:12px}.photo-lightbox img{max-width:96vw;max-height:82svh;border-width:4px}.lightbox-close{top:max(12px,env(safe-area-inset-top));left:12px;width:42px;height:42px}.share-fab{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:11px 15px}}
 @media(prefers-reduced-motion:reduce){.photo-lightbox.open,.photo-lightbox img{animation:none}}
 
+
+
+/* Final requested refinements: larger envelope copy and a stable mobile seal */
+.envelope-kicker{font-size:clamp(15px,4vw,17px);line-height:1.9;letter-spacing:1.2px;margin-bottom:30px;font-weight:600}
+.open-prompt{font-size:clamp(15px,4vw,17px);line-height:1.9;margin-top:28px;font-weight:600}
+.env-seal{width:62px;height:62px;direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:grid;place-items:center;font-size:22px;line-height:1;letter-spacing:0;padding:0 3px}
+@media(max-width:650px){.envelope-kicker{font-size:16px;margin-bottom:25px}.open-prompt{font-size:16px;margin-top:24px}.env-seal{width:58px;height:58px;font-size:20px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}}
+@media(max-width:390px){.env-seal{width:56px;height:56px;font-size:19px}.envelope-kicker{font-size:15px}.open-prompt{font-size:15px}}
+
 </style></head>
 <body class="locked">
 <div class="envelope-screen" id="envelopeScreen" aria-label="افتح دعوة الزفاف">
